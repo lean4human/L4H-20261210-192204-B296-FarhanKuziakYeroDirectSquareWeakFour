@@ -16,12 +16,12 @@
         "en": {
           "statement": "Determine the exact weak $4$-metric dimension of $K_n\\times K_n$ for every integer $n\\ge 4$. In particular, prove the formula supplied by the cited TrureTuring solution:\n\n$$\\operatorname{wdim}_4(K_n\\times K_n)=2n+\\left\\lceil\\frac{2n}{11}\\right\\rceil+\\mathbf{1}_{\\{n=5\\}}.$$\n\nHere $\\mathbf{1}_{\\{n=5\\}}$ equals $1$ at $n=5$ and $0$ otherwise. This also determines whether the upper bound $2n+1+\\lfloor n/4\\rfloor$ in Theorem 3.3 of the original paper is always sharp for $n\\ge 9$.",
           "title": "Weak 4-metric dimension of complete graph direct squares (Farhan–Kuziak–Yero)",
-          "value": "The formula completes the weak $4$ case for all $n\\ge 4$. At $n=9$ it gives $20$, while the upper bound in Theorem 3.3 is $21$."
+          "value": "The formula gives the weak four metric dimension of the direct product of two complete graphs of the same order, for every order of at least four. At order nine the exact value is twenty, below the original upper bound of twenty-one."
         },
         "zh": {
           "statement": "对每个整数 $n\\ge 4$，求 $K_n\\times K_n$ 的弱 $4$-度量维数。具体而言，证明所引 TrureTuring 解答给出的公式\n\n$$\\operatorname{wdim}_4(K_n\\times K_n)=2n+\\left\\lceil\\frac{2n}{11}\\right\\rceil+\\mathbf{1}_{\\{n=5\\}}.$$\n\n其中 $\\mathbf{1}_{\\{n=5\\}}$ 在 $n=5$ 时为 $1$，其余情形为 $0$。该公式也回答原文定理 3.3 给出的上界 $2n+1+\\lfloor n/4\\rfloor$ 对所有 $n\\ge 9$ 是否总能取到等号。",
           "title": "完全图自直积的弱 4-度量维数（Farhan–Kuziak–Yero）",
-          "value": "公式给出所有 $n\\ge 4$ 时的弱 $4$-度量维数。在 $n=9$ 时，精确值为 $20$，而定理 3.3 的上界为 $21$。"
+          "value": "该公式给出任意两个同阶完全图的直积在至少四阶时的弱四度量维数。九阶时的精确值为二十，低于原论文给出的上界二十一。"
         }
       },
       "source": {
@@ -30,11 +30,11 @@
           "Dorota Kuziak",
           "Ismael G. Yero"
         ],
-        "locator": "§3, p. 10, the paragraph following the proof of Theorem 3.3 (HTML anchor S3.p17.1). Restated in §6, p. 18, first bullet.",
+        "locator": "Section Three, page ten, the paragraph immediately after the proof of Theorem Three dot Three. Restated in the first item of Section Six on page eighteen.",
         "path": "README.md",
-        "prior_credit": "Farhan, Kuziak and Yero posed the exact-value question for n ≥ 4 and proved an upper bound for n ≥ 9 in Theorem 3.3. The cited TrureTuring theorem determines the exact value for every order in the question, with attainment and a matching lower bound.",
-        "revision": "13788b206e6277d0af76b149c6340b74afe7c14c",
-        "sha256": "527e6b3a8af152dfed00a671721eea124b9be869607f6e2b58594378ea52d25d"
+        "prior_credit": "Farhan, Kuziak and Yero posed the exact-value question for every order of at least four. They proved an upper bound for orders of at least nine in Theorem Three dot Three. The cited TrureTuring theorem proves the exact value on the full range of the question by giving a set that attains it and a matching lower bound for every weak four resolving set.",
+        "revision": "4fc59335d78349752234790b20ff960e1335eb56",
+        "sha256": "f2ca963b2ad85ac43e34ea7ac4e2c1f7af1cd82f9afe412fcacc90910e8ab1d0"
       },
       "state": "preparing",
       "target_digest": "45e3dd29b42e435f509e316d1c411514e06fac6d0db93c59176f8dd55e9688b2"
