@@ -24,6 +24,30 @@
           "value": "该公式给出任意两个同阶完全图的直积在至少四阶时的弱四度量维数。九阶时的精确值为二十，低于原论文给出的上界二十一。"
         }
       },
+      "review": {
+        "boundary_cases": "Order four is included. The extra unit is specific to order five. The first order to which the paper’s upper bound applies is nine, where it exceeds the exact value by one.",
+        "correspondence": {
+          "conclusion": "The target gives the exact value as twice the order plus the ceiling of twice the order divided by eleven and an additional one at order five. This also decides universal sharpness.",
+          "correspondence": "Relabeling the two finite coordinates identifies the vertex sets. The finite weighted sum and feasible cardinalities agree with the paper’s definitions, and the fixed equality resolves its exact-value question.",
+          "definitions": "The target uses the direct product with adjacency in both coordinates, actual shortest-path distances, the sum of absolute differences, and the minimum cardinality of a weak four resolving finite vertex set.",
+          "hypotheses": "Both complete graphs have the same integer order, at least four. Weak resolution tests every distinct pair. The upper bound discussed in the source applies from order nine.",
+          "reviewer": "site-review-1UyEsQVBXYytIiOepITv15asItM6DcpuvMJoDZMLkAg",
+          "scope": "The target covers all orders of the complete graph direct square requested in the source. The sharpness question follows at order nine. The subsequent items in Section Six ask about other families or operations.",
+          "source_statement": "The paragraph after Theorem Three dot Three asks for the exact weak four metric dimension at every order of at least four. The first item of Section Six asks for that formula and whether the paper’s upper bound is always attained."
+        },
+        "dependencies": "The frozen proposition uses Mathlib definitions for graphs, finite sets, natural infima and the rational ceiling. The cited proof is the fixed TrureTuring result with its attainment and lower-bound theorem.",
+        "domains": "Natural orders from four onward represent exactly the admissible integer orders. Both vertex coordinates are finite indices, and landmark sets are genuine finite subsets with natural cardinality.",
+        "evidence": {
+          "audit_sha256": "1f4b994741e27411aab7799ab9f951cbd06385b3337c277a886c023e33d66fb2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e4d63af32bf062ae7cf4c987793dc738b7c986649f6ca43bbd4fcd656dd47ea5"
+        },
+        "nonvacuity": "For each admissible order the direct square is connected and the whole vertex set resolves weakly at level four by the feasibility theorem. The fixed minimum theorem supplies an attaining set of the asserted size.",
+        "preparer": "site-publication-4fc59335d78349752234790b20ff960e1335eb56",
+        "reviewer": "site-review-1UyEsQVBXYytIiOepITv15asItM6DcpuvMJoDZMLkAg",
+        "source_sha256": "f2ca963b2ad85ac43e34ea7ac4e2c1f7af1cd82f9afe412fcacc90910e8ab1d0",
+        "target_digest": "45e3dd29b42e435f509e316d1c411514e06fac6d0db93c59176f8dd55e9688b2"
+      },
       "source": {
         "authors": [
           "Mohammad Farhan",
@@ -36,7 +60,7 @@
         "revision": "4fc59335d78349752234790b20ff960e1335eb56",
         "sha256": "f2ca963b2ad85ac43e34ea7ac4e2c1f7af1cd82f9afe412fcacc90910e8ab1d0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "45e3dd29b42e435f509e316d1c411514e06fac6d0db93c59176f8dd55e9688b2"
     }
   }

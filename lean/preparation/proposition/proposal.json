@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Determine the exact weak $4$-metric dimension of $K_n\\times K_n$ for every integer $n\\ge 4$. In particular, prove the formula supplied by the cited TrureTuring solution:",
+      "id": "order-quantifier",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n →\n    FarhanKuziakYeroWeakFour.wdim n =\n      2 * n + ⌈(2 * (n : ℚ)) / 11⌉₊ + (if n = 5 then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take an integer $n\\ge 4$ and let $G=K_n\\times K_n$ be the direct product of two copies of the complete graph of order $n$. Its vertices are $[n]\\times[n]$, where $[n]=\\{1,\\ldots,n\\}$, and two vertices are adjacent exactly when both coordinates differ. Let $d_G$ be the shortest-path distance in $G$. A vertex subset $S$ is weak $4$-resolving if for every pair of distinct vertices $x,y$,",
+      "id": "product-graph",
+      "lean_fragment": "def FarhanKuziakYeroWeakFour.graph (n : ℕ) : SimpleGraph (Fin n × Fin n) where\n  Adj x y := x.1 ≠ y.1 ∧ x.2 ≠ y.2\n  symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\sum_{w\\in S}|d_G(x,w)-d_G(y,w)|\\ge 4.$$",
+      "id": "distance-sum",
+      "lean_fragment": "noncomputable def FarhanKuziakYeroWeakFour.delta {n : ℕ}\n    (S : Finset (Fin n × Fin n)) (x y : Fin n × Fin n) : ℕ :=\n  ∑ w ∈ S, Nat.dist ((FarhanKuziakYeroWeakFour.graph n).dist x w)\n    ((FarhanKuziakYeroWeakFour.graph n).dist y w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take an integer $n\\ge 4$ and let $G=K_n\\times K_n$ be the direct product of two copies of the complete graph of order $n$. Its vertices are $[n]\\times[n]$, where $[n]=\\{1,\\ldots,n\\}$, and two vertices are adjacent exactly when both coordinates differ. Let $d_G$ be the shortest-path distance in $G$. A vertex subset $S$ is weak $4$-resolving if for every pair of distinct vertices $x,y$,\n\n$$\\sum_{w\\in S}|d_G(x,w)-d_G(y,w)|\\ge 4.$$",
+      "id": "weak-four-predicate",
+      "lean_fragment": "def FarhanKuziakYeroWeakFour.IsWeakFour {n : ℕ} (S : Finset (Fin n × Fin n)) : Prop :=\n  ∀ x y, x ≠ y → 4 ≤ FarhanKuziakYeroWeakFour.delta S x y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The weak $4$-metric dimension $\\operatorname{wdim}_4(G)$ is the minimum cardinality of such a set $S$. For these orders the graph is connected and the full vertex set is weak $4$-resolving, so the minimum exists (Theorem 2.1 of the original paper).",
+      "id": "minimum-cardinality",
+      "lean_fragment": "noncomputable def FarhanKuziakYeroWeakFour.wdim (n : ℕ) : ℕ :=\n  sInf {c : ℕ | ∃ S : Finset (Fin n × Fin n), FarhanKuziakYeroWeakFour.IsWeakFour S ∧ S.card = c}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the exact weak $4$-metric dimension of $K_n\\times K_n$ for every integer $n\\ge 4$. In particular, prove the formula supplied by the cited TrureTuring solution:\n\n$$\\operatorname{wdim}_4(K_n\\times K_n)=2n+\\left\\lceil\\frac{2n}{11}\\right\\rceil+\\mathbf{1}_{\\{n=5\\}}.$$\n\nHere $\\mathbf{1}_{\\{n=5\\}}$ equals $1$ at $n=5$ and $0$ otherwise. This also determines whether the upper bound $2n+1+\\lfloor n/4\\rfloor$ in Theorem 3.3 of the original paper is always sharp for $n\\ge 9$.",
+      "id": "exact-value",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n →\n    FarhanKuziakYeroWeakFour.wdim n =\n      2 * n + ⌈(2 * (n : ℚ)) / 11⌉₊ + (if n = 5 then 1 else 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4fc59335d78349752234790b20ff960e1335eb56",
+  "reading": {
+    "en": {
+      "contribution": "The exact value is twice the order plus the ceiling of twice the order divided by eleven, with one additional landmark at order five. The fixed solution gives an attaining set and a matching lower bound for every permissible order. At order nine the exact value is twenty and the paper’s upper bound is twenty-one.",
+      "credit": "Mohammad Farhan, Dorota Kuziak and Ismael G. Yero posed the question and proved the upper bound in Theorem Three dot Three. The fixed TrureTuring declaration establishes the exact formula and its order-five correction.",
+      "motivation": "Farhan, Kuziak and Yero ask for the exact weak four metric dimension of the direct product of two complete graphs of the same order, at each order of at least four. They also ask whether their upper bound for orders of at least nine is always attained.",
+      "statement": "Determine the exact weak $4$-metric dimension of $K_n\\times K_n$ for every integer $n\\ge 4$. In particular, prove the formula supplied by the cited TrureTuring solution:\n\n$$\\operatorname{wdim}_4(K_n\\times K_n)=2n+\\left\\lceil\\frac{2n}{11}\\right\\rceil+\\mathbf{1}_{\\{n=5\\}}.$$\n\nHere $\\mathbf{1}_{\\{n=5\\}}$ equals $1$ at $n=5$ and $0$ otherwise. This also determines whether the upper bound $2n+1+\\lfloor n/4\\rfloor$ in Theorem 3.3 of the original paper is always sharp for $n\\ge 9$.",
+      "title": "Weak 4-metric dimension of complete graph direct squares (Farhan–Kuziak–Yero)"
+    },
+    "zh": {
+      "contribution": "精确值等于阶数的两倍，加上阶数的两倍除以十一后向上取整的结果，五阶时再加一。所引解答为每个允许阶数给出达到该值的集合与匹配下界。九阶时精确值为二十，原论文的上界为二十一。",
+      "credit": "Mohammad Farhan、Dorota Kuziak 和 Ismael G. Yero 提出精确值问题并在定理三点三证明上界。固定版本的 TrureTuring 声明证明整个范围内的精确公式，包括五阶的修正。",
+      "motivation": "Farhan、Kuziak 和 Yero 询问任意同阶完全图直积在每个至少四阶时的弱四度量维数精确值，并追问原论文为至少九阶情形给出的上界是否总能达到。",
+      "statement": "对每个整数 $n\\ge 4$，求 $K_n\\times K_n$ 的弱 $4$-度量维数。具体而言，证明所引 TrureTuring 解答给出的公式\n\n$$\\operatorname{wdim}_4(K_n\\times K_n)=2n+\\left\\lceil\\frac{2n}{11}\\right\\rceil+\\mathbf{1}_{\\{n=5\\}}.$$\n\n其中 $\\mathbf{1}_{\\{n=5\\}}$ 在 $n=5$ 时为 $1$，其余情形为 $0$。该公式也回答原文定理 3.3 给出的上界 $2n+1+\\lfloor n/4\\rfloor$ 对所有 $n\\ge 9$ 是否总能取到等号。",
+      "title": "完全图自直积的弱 4-度量维数（Farhan–Kuziak–Yero）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-192204-B296-FarhanKuziakYeroDirectSquareWeakFour",
+  "review_scope": {
+    "boundary_cases": "Order four is included. The extra unit is specific to order five. The first order to which the paper’s upper bound applies is nine, where it exceeds the exact value by one.",
+    "correspondence": {
+      "conclusion": "The target gives the exact value as twice the order plus the ceiling of twice the order divided by eleven and an additional one at order five. This also decides universal sharpness.",
+      "correspondence": "Relabeling the two finite coordinates identifies the vertex sets. The finite weighted sum and feasible cardinalities agree with the paper’s definitions, and the fixed equality resolves its exact-value question.",
+      "definitions": "The target uses the direct product with adjacency in both coordinates, actual shortest-path distances, the sum of absolute differences, and the minimum cardinality of a weak four resolving finite vertex set.",
+      "hypotheses": "Both complete graphs have the same integer order, at least four. Weak resolution tests every distinct pair. The upper bound discussed in the source applies from order nine.",
+      "reviewer": "site-review-1UyEsQVBXYytIiOepITv15asItM6DcpuvMJoDZMLkAg",
+      "scope": "The target covers all orders of the complete graph direct square requested in the source. The sharpness question follows at order nine. The subsequent items in Section Six ask about other families or operations.",
+      "source_statement": "The paragraph after Theorem Three dot Three asks for the exact weak four metric dimension at every order of at least four. The first item of Section Six asks for that formula and whether the paper’s upper bound is always attained."
+    },
+    "dependencies": "The frozen proposition uses Mathlib definitions for graphs, finite sets, natural infima and the rational ceiling. The cited proof is the fixed TrureTuring result with its attainment and lower-bound theorem.",
+    "domains": "Natural orders from four onward represent exactly the admissible integer orders. Both vertex coordinates are finite indices, and landmark sets are genuine finite subsets with natural cardinality.",
+    "nonvacuity": "For each admissible order the direct square is connected and the whole vertex set resolves weakly at level four by the feasibility theorem. The fixed minimum theorem supplies an attaining set of the asserted size.",
+    "preparer": "site-publication-4fc59335d78349752234790b20ff960e1335eb56",
+    "reviewer": "site-review-1UyEsQVBXYytIiOepITv15asItM6DcpuvMJoDZMLkAg",
+    "source_sha256": "f2ca963b2ad85ac43e34ea7ac4e2c1f7af1cd82f9afe412fcacc90910e8ab1d0",
+    "target_digest": "45e3dd29b42e435f509e316d1c411514e06fac6d0db93c59176f8dd55e9688b2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad Farhan",
+      "Dorota Kuziak",
+      "Ismael G. Yero"
+    ],
+    "locator": "Section Three, page ten, the paragraph immediately after the proof of Theorem Three dot Three. Restated in the first item of Section Six on page eighteen.",
+    "path": "README.md",
+    "prior_credit": "Farhan, Kuziak and Yero posed the exact-value question for every order of at least four. They proved an upper bound for orders of at least nine in Theorem Three dot Three. The cited TrureTuring theorem proves the exact value on the full range of the question by giving a set that attains it and a matching lower bound for every weak four resolving set.",
+    "revision": "4fc59335d78349752234790b20ff960e1335eb56",
+    "sha256": "f2ca963b2ad85ac43e34ea7ac4e2c1f7af1cd82f9afe412fcacc90910e8ab1d0"
+  },
+  "source_digest": "f2ca963b2ad85ac43e34ea7ac4e2c1f7af1cd82f9afe412fcacc90910e8ab1d0",
+  "sources": {
+    "README.md": {
+      "sha256": "f2ca963b2ad85ac43e34ea7ac4e2c1f7af1cd82f9afe412fcacc90910e8ab1d0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\n/-- Both coordinates change along every edge of the direct square. -/\ndef FarhanKuziakYeroWeakFour.graph (n : ℕ) : SimpleGraph (Fin n × Fin n) where\n  Adj x y := x.1 ≠ y.1 ∧ x.2 ≠ y.2\n  symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\nnoncomputable def FarhanKuziakYeroWeakFour.delta {n : ℕ}\n    (S : Finset (Fin n × Fin n)) (x y : Fin n × Fin n) : ℕ :=\n  ∑ w ∈ S, Nat.dist ((FarhanKuziakYeroWeakFour.graph n).dist x w)\n    ((FarhanKuziakYeroWeakFour.graph n).dist y w)\n\ndef FarhanKuziakYeroWeakFour.IsWeakFour {n : ℕ} (S : Finset (Fin n × Fin n)) : Prop :=\n  ∀ x y, x ≠ y → 4 ≤ FarhanKuziakYeroWeakFour.delta S x y\n\nnoncomputable def FarhanKuziakYeroWeakFour.wdim (n : ℕ) : ℕ :=\n  sInf {c : ℕ | ∃ S : Finset (Fin n × Fin n), FarhanKuziakYeroWeakFour.IsWeakFour S ∧ S.card = c}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n →\n    FarhanKuziakYeroWeakFour.wdim n =\n      2 * n + ⌈(2 * (n : ℚ)) / 11⌉₊ + (if n = 5 then 1 else 0)\n",
+    "state": "preparing",
+    "target_digest": "45e3dd29b42e435f509e316d1c411514e06fac6d0db93c59176f8dd55e9688b2"
+  },
+  "target_id": "proposition"
+}
