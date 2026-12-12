@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first permissible order is four, and order five is included with its own correction term. The upper bound mentioned later starts at nine.",
+      "clause": "order-quantifier",
+      "conclusion": "For each permissible order the goal is an exact equality for the weak four metric dimension.",
+      "definitions": "The order is the common vertex count of the two complete factors, each indexed in Lean by the same finite type.",
+      "dependencies": "The domain uses the natural numbers and their ordinary order. The authors’ exact-value question fixes the lower endpoint.",
+      "hypotheses": "The sole restriction on the order is the lower bound of four. The question asks for all orders satisfying it.",
+      "nonvacuity": "Order four satisfies the domain condition, and the original feasibility theorem applies throughout the domain.",
+      "quantifiers": "The theorem quantifies over every natural order at least four, which gives exactly the integer orders specified by the authors.",
+      "scope_and_credit": "Farhan, Kuziak and Yero posed the complete question after the proof of Theorem Three dot Three. The fixed TrureTuring theorem has this same range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal vertices are excluded by looplessness. Distinct vertices with one coordinate in common are also nonadjacent.",
+      "clause": "product-graph",
+      "conclusion": "The conjunction of coordinate inequalities gives exactly the adjacency of the direct product of the two complete factors.",
+      "definitions": "The finite type indexes the complete graph by zero through one less than the order. Shifting labels by one gives the paper’s vertex indices, and adjacency requires inequality in both coordinates.",
+      "dependencies": "Mathlib supplies simple graphs and finite types. Section Two supplies the direct product definition and the interpretation of the layers.",
+      "hypotheses": "Both factors are complete simple graphs on the specified common order. The range of the main theorem supplies at least four labels in each coordinate.",
+      "nonvacuity": "For orders at least four, pairs sharing a coordinate have a common neighbor by choosing labels different from the occupied labels. All other distinct pairs are adjacent.",
+      "quantifiers": "The adjacency definition applies to every pair of vertices in the product of two copies of the same finite type.",
+      "scope_and_credit": "Section Two of the original paper defines this graph. The target uses its actual graph structure with the same order in both factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A landmark can equal either vertex in the pair. Its distance to itself is zero, and the other distance is included with its full weight.",
+      "clause": "distance-sum",
+      "conclusion": "The delta expression is the sum of absolute distance differences in the displayed weak resolution condition.",
+      "definitions": "SimpleGraph distance gives shortest-path distance on this connected graph. Natural distance computes the absolute difference of the two natural distances to a landmark.",
+      "dependencies": "The expression uses Mathlib graph distance, natural absolute difference and the finite sum over a vertex set.",
+      "hypotheses": "The ambient graph has the common order of the two complete factors. A landmark belongs to the given finite vertex set.",
+      "nonvacuity": "The graph is connected in the stated range, and differences can be one or two. This sum uses the weights required for weak resolution.",
+      "quantifiers": "The finite sum includes each vertex in the selected set once, and uses the same two vertices for every summand.",
+      "scope_and_credit": "Section One defines each absolute difference and its sum over the landmark set. Section Two gives the direct product distances.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the threshold is allowed. The paper explicitly takes distinct vertices in the proof of Theorem Two dot One and in Proposition Two dot Two.",
+      "clause": "weak-four-predicate",
+      "conclusion": "A set is feasible precisely when every distinct vertex pair reaches the threshold of four.",
+      "definitions": "The predicate uses the preceding weighted distance sum. This is the paper’s weak resolving condition specialized to the parameter four.",
+      "dependencies": "The predicate depends on the target distance sum and the natural number order. The paper’s distinct-pair statements clarify its introductory wording.",
+      "hypotheses": "The only pair-level guard is distinctness. The ambient domain of the final exact-value claim begins at order four.",
+      "nonvacuity": "The graph has distinct pairs in every claimed order. The full set meets the threshold by Theorem Two dot One.",
+      "quantifiers": "For every pair of different vertices the sum for that pair must be at least four. The condition applies to every permissible finite vertex set.",
+      "scope_and_credit": "The weak resolution convention is supplied by the original paper. The fixed result uses the same distinct-pair predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The feasibility guarantee includes the smallest order four and the exceptional order five. Every cardinality considered is bounded by the number of vertices.",
+      "clause": "minimum-cardinality",
+      "conclusion": "A nonempty set of natural cardinalities has an attained least element. The natural infimum therefore expresses the weak four metric dimension.",
+      "definitions": "The set inside the infimum contains a number exactly when there is a feasible finite vertex set of that cardinality.",
+      "dependencies": "This uses finite set cardinality and the natural infimum. Theorem Two dot One gives feasibility, and the fixed minimum theorem certifies attainment at the claimed size.",
+      "hypotheses": "For orders at least four the graph is connected and the full vertex set is feasible, as shown by the paper’s feasibility theorem.",
+      "nonvacuity": "The whole vertex set is one feasible witness. The fixed minimum theorem also provides a witness attaining the claimed value and a bound for every feasible set.",
+      "quantifiers": "The infimum ranges over all natural cardinalities realized by some weak four resolving finite set in the graph of the given order.",
+      "scope_and_credit": "The paper defines the dimension as the least feasible cardinality. The construction and universal matching bound for the exact value come from TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula gives nine at order four and twelve at order five. At order nine it gives twenty, while the paper’s applicable upper bound gives twenty-one.",
+      "clause": "exact-value",
+      "conclusion": "The equality specifies the requested minimum and gives a negative answer to universal sharpness of the paper’s upper bound as a consequence.",
+      "definitions": "The ceiling is the natural ceiling of twice the order divided by eleven as a rational number. The final term is one exactly at order five and zero elsewhere.",
+      "dependencies": "The target uses rational division, natural ceiling and a natural-valued conditional. The fixed reference proves this same formula by the attained minimum.",
+      "hypotheses": "The same complete graph direct square and the same weak four resolving minimum are used on both sides of the comparison with the paper’s results.",
+      "nonvacuity": "The paper supplies a nonempty feasible family throughout the range. The fixed proof gives an attaining set and a matching lower bound for each order.",
+      "quantifiers": "The equality holds for each integer order at least four. It determines the value throughout the range of the authors’ exact-value question.",
+      "scope_and_credit": "Farhan, Kuziak and Yero asked for the exact value and about their upper bound. The exact formula is the later TrureTuring result and the upper-bound consequence follows from it.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e4d63af32bf062ae7cf4c987793dc738b7c986649f6ca43bbd4fcd656dd47ea5",
+  "repository": "lean4human/L4H-20261210-192204-B296-FarhanKuziakYeroDirectSquareWeakFour",
+  "reviewer_operation": "site-review-1UyEsQVBXYytIiOepITv15asItM6DcpuvMJoDZMLkAg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact-value question is stated after the proof of Theorem Three dot Three for every order at least four and restated in the first item of Section Six. The anchors cover the order range, graph adjacency, weighted distance sum, distinct pairs, feasible minimum and full equality. The paper’s upper bound for orders at least nine is separately attributed and its sharpness follows from the equality at order nine. The remaining directions concern other graph families and products.",
+  "source_digest": "f2ca963b2ad85ac43e34ea7ac4e2c1f7af1cd82f9afe412fcacc90910e8ab1d0",
+  "target_id": "proposition"
+}
